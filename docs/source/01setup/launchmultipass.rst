@@ -4,7 +4,7 @@ Launch Multipass
 
 We're going to launch a *Multipass* instance using a pre-made template. This will ensure everybody has the same environment to work with. Also, your team profile and login information should be set up automatically.
 
-Find the template in the companion `course repository <https://codeberg.org/jtmel/NavigatingCourse/src/branch/main/VMsetup/fake-hpc-init.yaml>`_. The file is called ``fake-hpc-init.yaml`` and it is located in a directory called ``VMsetup``. Click the "Download file" icon in the top right corner of the screen. Navigate to the location of the downloaded file on your computer and open a terminal window or command prompt at that location.
+Find and download the template from the companion `course repository <https://github.com/JTMelly/NavigatingCourse/blob/main/VMsetup/fake-hpc-init.yaml/fake-hpc-init.yaml>`_. The file is called ``fake-hpc-init.yaml`` and it is located in a directory called ``VMsetup``. Click the "Download raw file" icon in the top right corner of the screen. Navigate to the location of the downloaded file on your computer and open a terminal window or command prompt at that location.
 
 .. hint::
 
