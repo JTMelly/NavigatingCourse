@@ -1,0 +1,146 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+ssh_pwauth: true
+
+groups:
+  - fakehpcusers
+
+users:
+  - default
+  - name: teamone
+    gecos: fake HPC user Team One
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@m0N3"
+  - name: teamtwo
+    gecos: fake HPC user Team Two
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mTw0"
+  - name: teamthree
+    gecos: fake HPC user Team Three
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mThr33"
+  - name: teamfour
+    gecos: fake HPC user Team Four
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mF0ur"
+  - name: teamfive
+    gecos: fake HPC user Team Five
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mF1v3"
+  - name: teamsix
+    gecos: fake HPC user Team Six
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mS1x"
+  - name: teamseven
+    gecos: fake HPC user Team Seven
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mS3v3n"
+  - name: teameight
+    gecos: fake HPC user Team Eight
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@m3!ght"
+  - name: teamnine
+    gecos: fake HPC user Team Nine
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mN1n3"
+  - name: teamten
+    gecos: fake HPC user Team Ten
+    groups: [fakehpcusers]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "Te@mT3n"
+
+packages:
+  - munge
+  - libmunge-dev
+  - slurm-wlm
+  - slurm-wlm-doc
+  - git
+  - htop
+  # TODO add MPI packages?
+  # TODO add libraries for compiling, managing environments?
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hpc-pwauth.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      PasswordAuthentication yes
+      KbdInteractiveAuthentication yes
+
+  - path: /etc/profile.d/hpc-umask.sh
+    owner: root:root
+    permissions: "0644"
+    content: |
+      # Shared HPC default umask so group members can collaborate on outputs
+      umask 0002
+
+  - path: /usr/local/sbin/configure-slurm-single-node.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      HOST_SHORT="$(hostname -s)"
+      CPUS="$(nproc)"
+      MEM_MB="$(awk '/MemTotal/ {print int($2/1024 * 0.9)}' /proc/meminfo)"
+
+      mkdir -p /etc/slurm /var/log/slurm /var/spool/slurmctld /var/spool/slurmd
+      chown -R slurm:slurm /var/log/slurm /var/spool/slurmctld
+      chown -R root:root /var/spool/slurmd
+      chmod 0755 /var/log/slurm /var/spool/slurmctld /var/spool/slurmd
+
+      cat <<EOF > /etc/slurm/slurm.conf
+      ClusterName=multipass_hpc
+      SlurmctldHost=${HOST_SHORT}
+      SlurmUser=slurm
+
+      AuthType=auth/munge
+      CredType=cred/munge
+      ProctrackType=proctrack/linuxproc
+      TaskPlugin=task/none
+      SelectType=select/cons_tres
+      SelectTypeParameters=CR_Core
+
+      SlurmctldPidFile=/run/slurmctld.pid
+      SlurmdPidFile=/run/slurmd.pid
+      SlurmctldLogFile=/var/log/slurm/slurmctld.log
+      SlurmdLogFile=/var/log/slurm/slurmd.log
+      StateSaveLocation=/var/spool/slurmctld
+      SlurmdSpoolDir=/var/spool/slurmd
+
+      AccountingStorageType=accounting_storage/none
+      JobCompType=jobcomp/none
+
+      NodeName=${HOST_SHORT} CPUs=${CPUS} RealMemory=${MEM_MB} State=UNKNOWN
+      PartitionName=debug Nodes=${HOST_SHORT} Default=YES MaxTime=INFINITE State=UP
+      EOF
+
+runcmd:
+  - [ bash, -lc, "mkdir -p /srv/shared && chown root:fakehpcusers /srv/shared && chmod 2775 /srv/shared" ]
+  - [ bash, -lc, "test -s /etc/munge/munge.key || sudo -u munge mungekey --create || /usr/sbin/create-munge-key -f" ]
+  - [ bash, -lc, "chown munge:munge /etc/munge/munge.key && chmod 0400 /etc/munge/munge.key" ]
+  - [ bash, -lc, "systemctl enable --now munge" ]
+  - [ bash, -lc, "/usr/local/sbin/configure-slurm-single-node.sh" ]
+  - [ bash, -lc, "systemctl enable --now slurmctld slurmd" ]
+  - [ bash, -lc, "sshd -t && systemctl reload ssh || systemctl reload sshd" ]

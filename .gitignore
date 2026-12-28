@@ -1,0 +1,49 @@
+# Ignore dev notes and history
+dev_notes_and_history/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# QGIS/Qt Generated
+ui_*.py
+resources_rc.py
+.ExampleData/*.tif.aux.xml
+symbology-style.db
+user-history.db
+
+# OS generated files
+.DS_Store
+thumbs.db
+Thumbs.db
+*.tmp
+desktop.ini
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Development residues
+*.bak
+user.bak
+resources.qrc
+
+# Sphinx & Documentation Build Files
+docs/build/
+docs/source/_build/
+.doctrees/
+*.bat
+
+# Environments & System Info
+
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# Jupyter / IPython checkpoints
+.ipynb_checkpoints/
