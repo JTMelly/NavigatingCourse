@@ -8,7 +8,7 @@ Find and download the template from the companion `course repository <https://gi
 
 .. hint::
 
-   If you need instructions on how to open a terminal window or command prompt do a quick search online. For example, search for "open terminal window on Mac" or "open command prompt on Windows."
+   If you need instructions on how to open a terminal window or command prompt either do a quick search online (e.g., "open terminal window on Mac" or "open command prompt on Windows") or read ahead in the "Terminal emulators" section.
 
 Run the following command at the prompt:
 
