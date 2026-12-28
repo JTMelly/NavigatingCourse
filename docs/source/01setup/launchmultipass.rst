@@ -4,13 +4,15 @@ Launch Multipass
 
 We're going to launch a *Multipass* instance using a pre-made template. This will ensure everybody has the same environment to work with. Also, your team profile and login information should be set up automatically.
 
-Find and **download the template** from the companion `course repository <https://github.com/JTMelly/NavigatingCourse/blob/main/VMsetup/fake-hpc-init.yaml>`_. The file is called ``fake-hpc-init.yaml`` and it is located in a directory called ``VMsetup``. Click the "Download raw file" icon in the top right corner of the screen. Navigate to the location of the downloaded file on your computer and open a terminal window or command prompt at that location.
+* Find and **download the template** from the companion `course repository <https://github.com/JTMelly/NavigatingCourse/blob/main/VMsetup/fake-hpc-init.yaml>`_. The file is called ``fake-hpc-init.yaml`` and it is located in a directory called ``VMsetup``. 
+* Click the "Download raw file" icon in the top right corner of the screen. 
+* Navigate to the location of the downloaded file on your computer and open a terminal window or command prompt at that location.
 
 .. hint::
 
    If you need instructions on how to open a terminal window or command prompt either do a quick search online (e.g., "open terminal window on Mac" or "open command prompt on Windows") or read ahead in the "Terminal Emulators" section.
 
-Run the following command at the prompt:
+* Run the following command at the prompt:
 
 .. code-block:: bash
 
@@ -20,7 +22,7 @@ Run the following command at the prompt:
 
    You may change the number of CPUs, memory, and disk size based on your system's capabilities.
 
-Again, run the following at the prompt and make a note of your IP address:
+* Again, run the following at the prompt and make a note of your IP address:
 
 .. code-block:: bash
 

@@ -94,6 +94,21 @@ write_files:
       # Shared HPC default umask so group members can collaborate on outputs
       umask 0002
 
+  - path: /home/shared/hello.sh
+    owner: root:root
+    permissions: "0644"
+    content: |
+      #!/bin/bash
+      #SBATCH --job-name=hello
+      #SBATCH --output=hello-%j.txt
+      #SBATCH --time=00:05:00
+      #SBATCH --cpus-per-task=2
+      #SBATCH --mem=512M
+
+      echo "Hello from $(hostname)"
+      echo "This job ran on $SLURM_CPUS_PER_TASK CPU(s)."
+      sleep 60
+
   - path: /usr/local/sbin/configure-slurm-single-node.sh
     owner: root:root
     permissions: "0755"
@@ -137,7 +152,7 @@ write_files:
       EOF
 
 runcmd:
-  - [ bash, -lc, "mkdir -p /srv/shared && chown root:fakehpcusers /srv/shared && chmod 2775 /srv/shared" ]
+  - [ bash, -lc, "mkdir -p /home/shared && chown root:fakehpcusers /home/shared && chmod 2775 /home/shared && chown root:fakehpcusers /home/shared/hello.sh" ]
   - [ bash, -lc, "test -s /etc/munge/munge.key || sudo -u munge mungekey --create || /usr/sbin/create-munge-key -f" ]
   - [ bash, -lc, "chown munge:munge /etc/munge/munge.key && chmod 0400 /etc/munge/munge.key" ]
   - [ bash, -lc, "systemctl enable --now munge" ]

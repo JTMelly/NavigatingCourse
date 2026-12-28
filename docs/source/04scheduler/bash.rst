@@ -88,14 +88,14 @@ The ``$HOME`` is a **variable** — a named piece of text the shell keeps for yo
 Writing to the shared directory
 -------------------------------
 
-So far our script only *prints* things, which is useful but not collaborative. Now let's have it write a file — and not just any file: one in ``/srv/shared``, the team directory you spotted back in the *SSH* chapter, where every account on the cluster can read what everyone else has left.
+So far our script only *prints* things, which is useful but not collaborative. Now let's have it write a file — and not just any file: one in ``/home/shared``, the team directory you spotted back in the *SSH* chapter, where every account on the cluster can read what everyone else has left.
 
 Add these two lines to your script:
 
 .. code-block:: bash
 
-   echo "This is the shared directory: /srv/shared" > /srv/shared/$USER-cycles.txt
-   echo "A file named $USER-cycles.txt was created here by your job." >> /srv/shared/$USER-cycles.txt
+   echo "This is the shared directory: /home/shared" > /home/shared/$USER-cycles.txt
+   echo "A file named $USER-cycles.txt was created here by your job." >> /home/shared/$USER-cycles.txt
 
 Two things to unpack:
 
@@ -107,19 +107,19 @@ Run the script, then look at what it made:
 .. code-block:: bash
 
    bash cycles.sh
-   cat /srv/shared/$USER-cycles.txt
+   cat /home/shared/$USER-cycles.txt
 
 .. code-block:: text
 
    This is your home directory: /home/teamone
    This is the current working directory: /home/teamone/scripts
    The output and error files for this job are written to /home/teamone/scripts.
-   This is the shared directory: /srv/shared
+   This is the shared directory: /home/shared
    A file named teamone-cycles.txt was created here by your job.
 
 .. note::
 
-   Because ``/srv/shared`` belongs to the ``fakehpcusers`` group with permissions that let members write *and* read, the file you just created is visible to every other team — and theirs is visible to you. Because we're just simulating a virtual cluster on your PC, you won't find anybody else's files here. If this were a real university cluster, you might find files from other teams saved here.
+   Because ``/home/shared`` belongs to the ``fakehpcusers`` group with permissions that let members write *and* read, the file you just created is visible to every other team — and theirs is visible to you. Because we're just simulating a virtual cluster on your PC, you won't find anybody else's files here. If this were a real university cluster, you might find files from other teams saved here.
 
 Waiting around
 --------------
@@ -145,11 +145,11 @@ One cycle is a proof of concept; three give you a job worth checking in on. Add 
 
    sleep 60
    echo "cycle 2 completed..."
-   echo "cycle 2 completed." >> /srv/shared/$USER-cycles.txt
+   echo "cycle 2 completed." >> /home/shared/$USER-cycles.txt
 
    sleep 60
    echo "cycle 3 completed..."
-   echo "cycle 3 completed." >> /srv/shared/$USER-cycles.txt
+   echo "cycle 3 completed." >> /home/shared/$USER-cycles.txt
 
 The first cycle's progress goes to the job's output file (via ``echo``'s default destination), while cycles 2 and 3 also get appended to the shared file — so your team can watch the job advance even if they're not the one who submitted it. Finish with a clear sign-off:
 
@@ -166,8 +166,8 @@ Your script should now look like this, start to finish:
    echo "This is the current working directory: $PWD"
    echo "The output and error files for this job are written to $PWD."
 
-   echo "This is the shared directory: /srv/shared" > /srv/shared/$USER-cycles.txt
-   echo "A file named $USER-cycles.txt was created here by your job." >> /srv/shared/$USER-cycles.txt
+   echo "This is the shared directory: /home/shared" > /home/shared/$USER-cycles.txt
+   echo "A file named $USER-cycles.txt was created here by your job." >> /home/shared/$USER-cycles.txt
 
    echo "Waiting 30 seconds before the first cycle..."
    sleep 30
@@ -175,11 +175,11 @@ Your script should now look like this, start to finish:
 
    sleep 60
    echo "cycle 2 completed..."
-   echo "cycle 2 completed." >> /srv/shared/$USER-cycles.txt
+   echo "cycle 2 completed." >> /home/shared/$USER-cycles.txt
 
    sleep 60
    echo "cycle 3 completed..."
-   echo "cycle 3 completed." >> /srv/shared/$USER-cycles.txt
+   echo "cycle 3 completed." >> /home/shared/$USER-cycles.txt
 
    echo "All cycles complete. Job finished!"
 
@@ -255,7 +255,7 @@ There's your script, ``R`` for running, with the ``TIME`` column ticking upward 
    This is your home directory: /home/teamone
    This is the current working directory: /home/teamone/scripts
    The output and error files for this job are written to /home/teamone/scripts.
-   This is the shared directory: /srv/shared
+   This is the shared directory: /home/shared
    A file named teamone-cycles.txt was created here by your job.
    Waiting 30 seconds before the first cycle...
    cycle 1 completed...
@@ -273,7 +273,7 @@ Meanwhile, the shared file is filling up for your teammates to see:
 
 .. code-block:: bash
 
-   cat /srv/shared/$USER-cycles.txt
+   cat /home/shared/$USER-cycles.txt
 
 Give it a minute or two, run ``squeue`` again, and eventually the queue will come back empty — your job has finished. The proof is in the last line of the output file:
 

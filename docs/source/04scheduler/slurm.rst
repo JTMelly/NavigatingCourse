@@ -12,13 +12,13 @@ What you'll need
 ----------------
 
 * An *SSH* session open on the cluster, logged in as your team user (``teamone``, ``teamtwo``, and so on).
-* A small batch script to submit. If you don't have one yet, make yourself a ``scripts`` directory and get a copy of the sample script from the shared directory.
+* A small batch script to submit. If you don't have one yet, make yourself a ``scripts`` directory and get a copy of the sample script from the ``shared`` directory in ``/home``.
 
 .. code-block:: bash
 
    cd ~
    mkdir -p scripts
-   cp /srv/shared/hello.sh ~/scripts/
+   cp /home/shared/hello.sh ~/scripts/
 
 
 Remember that everything from here on happens **on the remote machine**. The commands, the scripts, and the files they produce all live there. Your laptop is just watching through the tunnel.

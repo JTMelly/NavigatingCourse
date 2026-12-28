@@ -15,7 +15,7 @@ What you'll need
 
 .. warning::
 
-   Deleting is **permanent**. When the instances go, everything inside them goes too: files in ``/srv/shared``, your ``practice`` directory from the shell chapter, anything you created on the cluster. If there's anything you want to keep, copy it off first — close any open SSH session and run a plain ``scp`` from your own machine, exactly the way you moved files in the SSH chapter.
+   Deleting is **permanent**. When the instances go, everything inside them goes too: files in ``/home/shared``, your ``practice`` directory from the shell chapter, anything you created on the cluster. If there's anything you want to keep, copy it off first — close any open SSH session and run a plain ``scp`` from your own machine, exactly the way you moved files in the SSH chapter.
 
 Stopping the instances
 ----------------------

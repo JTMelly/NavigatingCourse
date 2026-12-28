@@ -133,7 +133,7 @@ Enough exploring — let's make something. Start from a known spot — your ``Do
 
 .. code-block:: bash
 
-   cd ~
+   cd ~/Documents
    mkdir practice
 
 Run ``ls`` to see your new directory sitting alongside everything else, and ``cd practice`` to head inside. If you'd like to create a whole chain of nested directories in one go, add the ``-p`` flag:

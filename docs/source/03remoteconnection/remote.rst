@@ -88,19 +88,19 @@ The first two show you a file system that isn't yours — on a fresh Linux accou
 
 Even if your laptop runs *macOS* or *Windows*, you are now issuing commands to *Ubuntu*. Take a moment to appreciate the leap.
 
-One more stop before we move on. Your course template created a directory for teams to share. The ``-d`` flag tells ``ls`` to show a directory itself rather than what's inside it:
+One more stop before we move on. Your course template created a directory for teams to share, right beside your team's home directory. The ``-d`` flag tells ``ls`` to show a directory itself rather than what's inside it:
 
 .. code-block:: bash
 
-   ls -ld /srv/shared
+   ls -ld /home/shared
 
 You'll see a line like this:
 
 .. code-block:: text
 
-   drwxrwsr-x 2 root fakehpcusers 4096 Mar 14 15:92 /srv/shared
+   drwxrwsr-x 2 root fakehpcusers 4096 Mar 14 15:92 /home/shared
 
-That line tells a small story: ``/srv/shared`` belongs to the ``fakehpcusers`` group — a group that every team account is part of — and its permissions let each member drop files in and read what others have left. A tiny taste of how collaboration works on a shared cluster. It's empty for now; it's waiting for your team to put something in it.
+That line tells a small story: ``/home/shared`` belongs to the ``fakehpcusers`` group — a group that every team account is part of — and its permissions let each member drop files in and read what others have left. A tiny taste of how collaboration works on a shared cluster. It holds exactly one file for now — a sample script you'll meet in a later chapter — and it's waiting for your team to add to it.
 
 .. note::
 
