@@ -9,7 +9,7 @@ The goal of this chapter is modest and practical: build a small script of your o
 What you'll need
 ----------------
 
-* An *SSH* session open on the cluster, logged in as your team user (``teamone``, ``teamtwo``, and so on).
+* An *SSH* session open on the cluster, logged in with your team's user account, e.g., ``teamone``, ``teamtwo``, and so on. (For now we'll use ``teamone`` for our examples, just swap in your team's user ID as needed.)
 * A spot to work: your ``scripts`` directory. Confirm you're there with ``pwd`` — if you're somewhere else, ``cd ~/scripts`` will bring you back.
 * Something to edit text with. Any editor will do, but the *nano* editor is already installed on the cluster and is friendly enough for a first meeting:
 
@@ -36,7 +36,7 @@ A shell script starts with a special first line called the **shebang**. It tells
 
    #!/bin/bash
 
-That ``#!`` isn't a typo or a hashtag — it's the shebang, and every shell script begins with one. Beneath it, add a line of ordinary text to print:
+That ``#!`` isn't a typo or a hashtag — it's the shebang, and every shell script begins with one. Beneath it, add a line of ordinary text (back in *nano*) to print:
 
 .. code-block:: bash
 
@@ -109,11 +109,18 @@ Run the script, then look at what it made:
    bash cycles.sh
    cat /home/shared/$USER-cycles.txt
 
+Written straight to your screen:
+
 .. code-block:: text
 
    This is your home directory: /home/teamone
    This is the current working directory: /home/teamone/scripts
    The output and error files for this job are written to /home/teamone/scripts.
+
+Written to the text file in the shared directory:
+
+.. code-block:: text
+
    This is the shared directory: /home/shared
    A file named teamone-cycles.txt was created here by your job.
 
@@ -217,7 +224,7 @@ They look like comments, and to ``bash`` that's exactly what they are — it ski
 
 .. hint::
 
-   Where do the output files physically appear? ``ls ~/scripts/cycles-*.out`` after a run will show them: ``cycles-12345.out`` and ``cycles-12345.err``, named after the job. The ``.err`` file for a healthy job will be **zero bytes** — empty is exactly what you want to see there.
+   Where do the output files physically appear? ``ls ~/scripts/cycles-*.out`` after a run will show them: ``cycles-<number>.out`` and ``cycles-<number>.err``, named after the job. The ``.err`` file for a healthy job will be **zero bytes** — empty is exactly what you want to see there.
 
 Submit, watch, collect
 ----------------------
@@ -231,7 +238,7 @@ Everything's in place. Submit the job from your ``scripts`` directory:
 
 .. code-block:: text
 
-   Submitted batch job 12345
+   Submitted batch job <number>
 
 Jot down your real job ID. Now the waiting game begins, and this time there's genuinely something to watch. Check on it:
 
@@ -242,13 +249,13 @@ Jot down your real job ID. Now the waiting game begins, and this time there's ge
 .. code-block:: text
 
                JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-              12345     debug    cycles  teamone  R       0:41      1 fakehpc
+              <number>     debug    cycles  teamone  R       0:41      1 fakehpc
 
 There's your script, ``R`` for running, with the ``TIME`` column ticking upward — one line, sixty seconds, two minutes... While it runs, peek at the output file *mid-flight*:
 
 .. code-block:: bash
 
-   cat cycles-12345.out
+   cat cycles-<number>.out
 
 .. code-block:: text
 
@@ -265,7 +272,7 @@ The file is **growing while you watch** — each ``echo`` lands in it the moment
 
 .. code-block:: bash
 
-   tail cycles-12345.out
+   tail cycles-<number>.out
 
 which streams new lines as they arrive until you press **Ctrl+C** to stop watching (stopping ``tail`` does *not* stop the job — the job doesn't know you're watching at all).
 
@@ -279,7 +286,7 @@ Give it a minute or two, run ``squeue`` again, and eventually the queue will com
 
 .. code-block:: bash
 
-   cat cycles-12345.out | tail -1
+   cat cycles-<number>.out | tail -1
 
 .. code-block:: text
 
