@@ -2,7 +2,7 @@
 Install Multipass
 =================
 
-We'll use *Multipass* (`the official website <https://canonical.com/multipass>`_) to create a virtual machine on your personal computer. We decided to use this tool because it should only take a couple of minutes to install and launch, and because the experience should be similar no matter what operating system you use.
+We'll use a program called(`Multipass <https://canonical.com/multipass>`_) to create a virtual machine on your personal computer. We decided to use this tool because it should only take a couple of minutes to install and launch, and because the experience should be similar no matter what operating system you use.
 
 The following instructions should provide the basic information needed to get the software installed. If in doubt, follow the most up-to-date installation instructions `here <https://canonical.com/multipass/install>`_.
 
@@ -32,6 +32,9 @@ Windows
 * Make sure "virtualization" is enabled for your PC.
     - Open **Task Manager** (`Ctrl + Shift + Esc`) → **Performance** → **CPU** and confirm **Virtualization: Enabled**. 
     - If you don't have virtualization enabled, `enable Intel VT-x or AMD-V in UEFI/BIOS <https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows>`_ (hopefully not necessary).
+
+.. image:: ../_static/image.png
+
 * Open *Powershell* as administrator and run:
 
 .. code-block:: bash
