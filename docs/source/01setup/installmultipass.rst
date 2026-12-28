@@ -33,7 +33,7 @@ Windows
     - Open **Task Manager** (`Ctrl + Shift + Esc`) → **Performance** → **CPU** and confirm **Virtualization: Enabled**. 
     - If you don't have virtualization enabled, `enable Intel VT-x or AMD-V in UEFI/BIOS <https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows>`_ (hopefully not necessary).
 
-.. image:: ../_static/image.png
+.. image:: ../_static/taskmanager.png
 
 * Open *Powershell* as administrator and run:
 
