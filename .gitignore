@@ -34,6 +34,7 @@ resources.qrc
 # Sphinx & Documentation Build Files
 docs/build/
 docs/source/_build/
+docs/source/_templates/
 .doctrees/
 *.bat
 
