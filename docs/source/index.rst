@@ -16,6 +16,11 @@ Course repo
 
 The course repository lives on `Github <https://github.com/JTMelly/NavigatingCourse>`_. No need to worry about this detail for now but feel free to explore. Later, we'll download a raw YAML file from the repo that will serve as a template to build your virtual machine.
 
+Cheat sheet
+-----------
+
+Quick reference for commands we'll use throughout this course: :download:`PDF cheat sheet <_static/ncl-cheat-sheet.pdf>`.
+
 .. toctree::
    :maxdepth: 2
    :caption: Getting Set Up
