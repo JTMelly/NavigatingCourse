@@ -102,28 +102,16 @@ On *macOS*, the daemon is a launchd job. Unload it:
 Windows
 +++++++
 
-On *Windows*, open a *PowerShell* window **as an administrator** — right-click the Start button and choose **Windows Terminal (Admin)**, then type ``powershell`` — and look at the service:
+Only use this to confirm any lingering services have stopped after you've uninstalled the program (just skip ahead to the uninstall now). Open a *PowerShell* window **as an administrator** and look for the service:
 
 .. code-block:: powershell
 
-   Get-Service Multipass
-
-.. code-block:: text
-
-   Status   Name        DisplayName
-   ------   ----        -----------
-   Running  Multipass   Multipass Service
-
-Stop it:
-
-.. code-block:: powershell
-
-   Stop-Service Multipass
+   Get-Service -Name "*Multipass*" -ErrorAction SilentlyContinue
 
 Uninstalling Multipass
 ----------------------
 
-With the daemon quiet and the instances gone, the only thing left is *Multipass* itself. This is the step you can't undo — but it's also the step you came here for. Follow the instructions for your platform.
+With the daemon quiet and the instances gone, the only thing left is *Multipass* itself. Follow the instructions for your platform to uninstall the program.
 
 Linux
 +++++
@@ -141,7 +129,7 @@ Removal is one command:
 macOS
 +++++
 
-First quit the menu-bar app: click the *Multipass* icon in the menu bar and choose **Quit**. Then run the official uninstall script:
+First quit the menu-bar app: click the *Multipass* icon in the menu bar (if you have one) and choose **Quit**. Then run the official uninstall script:
 
 .. code-block:: bash
 
@@ -193,52 +181,16 @@ Open *File Explorer* and look for any of these three folders; delete whichever r
 Your course files
 +++++++++++++++++
 
-Finally, the files this course left on your own machine. No uninstaller will touch them — they were never *Multipass*'s. ``fake-hpc-init.yaml``, the template you downloaded during setup, most likely sits in your ``Downloads`` folder. The *scp* exercises left ``hello.txt``, ``hello-back.txt``, and a ``scp-test`` directory in whatever folder you were standing in at the time.
+Finally, the files you accumulated throughout this course. ``fake-hpc-init.yaml``, the template you downloaded during setup, most likely sits in your ``Downloads`` folder. The *scp* exercises left ``hello.txt``, ``hello-back.txt``, and a ``scp-test`` directory in whatever folder you were standing in at the time, likely ``Documents``.
 
-To remove the ones in ``Downloads``:
+To remove the YAML from ``Downloads``:
 
 .. code-block:: bash
 
    cd ~/Downloads
-   rm -f fake-hpc-init.yaml hello.txt hello-back.txt
+   rm fake-hpc-init.yaml
 
-The ``-f`` (for "force") keeps missing files from producing errors, so it's safe to run even if some of them are already gone. Hunt down the *scp* leftovers in the directory where you ran those exercises and remove them the same way — on *Windows*, *File Explorer* does the job just as well.
-
-Checking your work
-------------------
-
-How do you know you're finished? Each platform has its own way of saying *nothing here*.
-
-On *Linux* and *macOS*, the simplest check is trying the command again:
-
-.. code-block:: bash
-
-   multipass version
-
-.. code-block:: text
-
-   bash: multipass: command not found
-
-On *macOS* you can also make sure no process or login item survived:
-
-.. code-block:: bash
-
-   pgrep -il multipass
-   launchctl list | grep -i multipass
-
-Neither command prints anything, and no output is exactly the answer you're looking for.
-
-On *Windows*:
-
-.. code-block:: powershell
-
-   Get-Service Multipass
-
-.. code-block:: text
-
-   Get-Service : Cannot find any service with service name 'Multipass'.
-
-An error message has never been so welcome.
+Do the same for the files and folders in ``Documents`` as you see fit.
 
 Until next time
 ---------------

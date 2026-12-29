@@ -2,7 +2,7 @@
 Install Multipass
 =================
 
-We'll use a program called(`Multipass <https://canonical.com/multipass>`_) to create a virtual machine on your personal computer. We decided to use this tool because it should only take a couple of minutes to install and launch, and because the experience should be similar no matter what operating system you use.
+We'll use a program called `Multipass <https://canonical.com/multipass>`_ to create a virtual machine on your personal computer. We decided to use this tool because it should only take a couple of minutes to install and launch, and because the experience should be similar no matter what operating system you use.
 
 The following instructions should provide the basic information needed to get the software installed. If in doubt, follow the most up-to-date installation instructions `here <https://canonical.com/multipass/install>`_.
 
