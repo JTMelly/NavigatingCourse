@@ -1,0 +1,183 @@
+% ============================================================
+%  Command Line Cheat Sheet -- "Navigating the Command Line"
+%  Single A4 page, two columns
+%  Build with:   pdflatex ncl-cheat-sheet.tex
+% ============================================================
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=7mm,bottom=7mm,left=8mm,right=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- colour scheme ------------------------------------------------
+\definecolor{csblue}{HTML}{4682B4}   % steel blue
+\definecolor{csgold}{HTML}{FFD700}   % gold
+\definecolor{csgray}{HTML}{ABA39B}   % warm grey
+
+% --- layout knobs -------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{5mm}
+\renewcommand{\arraystretch}{1.32}
+
+% --- table column types (command 45% / description 55%) ----------
+\newcolumntype{Y}{>{\hsize=0.9\hsize\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\hsize=1.1\hsize\raggedright\arraybackslash}X}
+
+% --- helpers ------------------------------------------------------
+% \secbar{background}{text colour}{title}  -- full-width header bar
+\newcommand{\secbar}[3]{%
+  \colorbox{#1}{%
+    \makebox[\dimexpr\columnwidth-2\fboxsep][l]{%
+      \color{#2}\fontsize{10.5}{12}\selectfont\bfseries #3}}%
+  \par\vspace{3pt}}
+
+% A section = header bar + table + note, kept together in one box
+% so a column break can never separate a header from its table.
+\newcommand{\sectionbegin}[3]{%
+  \noindent\begin{minipage}[t]{\columnwidth}\secbar{#1}{#2}{#3}}
+\newcommand{\sectionend}{\end{minipage}\par\vspace{8pt}}
+
+% \cmds{command}{description}   -- one table row
+\newcommand{\cmds}[2]{\texttt{#1} & #2 \\[2pt]}
+
+% \snote{italic remark}   -- small note beneath a table
+\newcommand{\snote}[1]{\vspace{1.5pt}\noindent{\footnotesize\itshape #1}\par}
+
+\pagestyle{empty}
+
+% ============================================================
+\begin{document}
+\fontsize{10}{12}\selectfont
+
+% --- title block --------------------------------------------------
+{\fontsize{19}{21}\selectfont\bfseries Command Line Cheat Sheet}\par
+\vspace{2pt}
+{\color{csblue}\rule{0.6\textwidth}{2.5pt}}{\color{csblue}\rule{0.4\textwidth}{2.5pt}}\par
+\vspace{3pt}
+{\fontsize{8.5}{10}\selectfont\color{black!65}%
+Shell \textperiodcentered\ SSH \textperiodcentered\ Bash \textperiodcentered\ SLURM
+\hfill Quick Reference}\par
+\vspace{6pt}
+
+\begin{multicols}{2}
+
+% ============================================================
+\sectionbegin{csblue}{white}{Know Your Shell}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{echo \$0}{identify your current shell}
+  \cmds{pwd}{print the working directory}
+  \cmds{ls}{list files and folders here}
+  \cmds{ls -l}{long format: perms, size, date}
+  \cmds{ls -a}{include hidden (dot) files}
+  \cmds{cd dir}{go down into a directory}
+  \cmds{cd ..}{go up one level (parent)}
+  \cmds{cd \textasciitilde}{go home -- from anywhere}
+  \cmds{cd /abs/path}{jump with an absolute path}
+  \cmds{mkdir dir}{create a directory}
+  \cmds{mkdir -p a/b/c}{make a/b/c in one go}
+  \cmds{touch file.txt}{create an empty file}
+\end{tabularx}
+\snote{Path shorthand: \quad \texttt{\textasciitilde} home \quad \texttt{..} parent \quad \texttt{.} here \quad \texttt{/} root}
+\sectionend
+
+% ============================================================
+\sectionbegin{csgold}{black}{Files \& Directories}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{cp src dst}{copy a file}
+  \cmds{cp -r dir dst}{copy a folder + contents}
+  \cmds{mv src dst}{move a file -- or rename it}
+  \cmds{rm file}{delete a file (permanent!)}
+  \cmds{rmdir dir}{remove an empty directory}
+  \cmds{rm -r dir}{delete folder + contents}
+  \cmds{cat file}{print a file's contents}
+  \cmds{cat a.txt b.txt}{print files back to back}
+  \cmds{ls -ld dir}{show the folder itself}
+\end{tabularx}
+\snote{There is no recycle bin --- run \texttt{pwd} and \texttt{ls} first, delete second.}
+\sectionend
+
+% ============================================================
+\sectionbegin{csgray}{black}{I/O \& Shell Magic}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{echo "hi"}{print text to the terminal}
+  \cmds{echo x > file}{write (or overwrite) a file}
+  \cmds{echo x >> file}{append to the end of a file}
+  \cmds{cmd | tail -1}{pipe into another command}
+  \cmds{ls *.out}{* = any characters (glob)}
+  \cmds{cmd 2>/dev/null}{silence error messages}
+  \cmds{\$HOME \$PWD \$USER}{your home, cwd, username}
+  \cmds{sleep 30}{pause for 30 seconds}
+\end{tabularx}
+\sectionend
+
+% ============================================================
+\sectionbegin{csgold}{black}{SSH \& Remote Machines}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{ssh user@ip}{log in to a remote machine}
+  \cmds{exit}{close the session, go local}
+  \cmds{whoami}{print your username}
+  \cmds{hostname}{print the machine's name}
+  \cmds{cat /etc/os-release}{which OS is it running?}
+  \cmds{ls -ld /home/shared}{peek at the team folder}
+  \cmds{scp file user@ip:\textasciitilde/}{send a file to the remote}
+  \cmds{scp user@ip:\textasciitilde/f ./}{fetch a file back home}
+  \cmds{scp -r dir user@ip:\textasciitilde/}{folders need the -r too}
+\end{tabularx}
+\snote{Lost the IP? Run \texttt{multipass info}.}
+\sectionend
+
+% ============================================================
+\sectionbegin{csgray}{black}{SLURM Scheduler}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{sinfo}{partitions, nodes, states}
+  \cmds{sinfo -N}{same, one line per node}
+  \cmds{srun hostname}{run one command via SLURM}
+  \cmds{sbatch job.sh}{submit a job, note the ID}
+  \cmds{sbatch --wrap="sleep 300"}{submit a quick one-liner}
+  \cmds{squeue}{watch the job queue}
+  \cmds{squeue -u \$USER}{show only your jobs}
+  \cmds{scancel 12345}{cancel a job by its ID}
+\end{tabularx}
+\snote{\texttt{R} = running, \texttt{PD} = pending. An empty queue usually means your job finished!}
+\sectionend
+
+% ============================================================
+\sectionbegin{csblue}{white}{Bash Scripts}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{nano script.sh}{edit: Ctrl+O save, Ctrl+X exit}
+  \cmds{\#!/bin/bash}{shebang: the shell to use}
+  \cmds{bash script.sh}{run the script}
+  \cmds{chmod +x script.sh}{then run it as ./script.sh}
+  \cmds{\#SBATCH --time=00:05:00}{must come first, no spaces}
+  \cmds{tail -1 out-123.txt}{the job's last output line}
+  \cmds{tail out-123.txt}{watch output live}
+  \cmds{\# a comment}{bash skips comment lines}
+\end{tabularx}
+\sectionend
+
+% ============================================================
+\sectionbegin{csgold}{black}{Keyboard \& Tips}
+\begin{tabularx}{\columnwidth}{@{}Y@{\hspace{3pt}}Z@{}}
+  \cmds{Tab}{auto-complete names, paths}
+  \cmds{$\uparrow$}{recall earlier commands}
+  \cmds{Ctrl+C}{stop the running command}
+  \cmds{password prompt}{nothing shows as you type}
+  \cmds{./script.sh}{means ``this directory''}
+\end{tabularx}
+\snote{Keep two tabs open: one for your machine, one for SSH.}
+\sectionend
+
+\end{multicols}
+
+% --- footer --------------------------------------------------------
+\vspace{4pt}
+{\color{csblue}\rule{\textwidth}{1pt}}\par
+\vspace{1.5pt}
+{\fontsize{7.5}{9}\selectfont\color{black!60}%
+Navigating the Command Line Course \textperiodcentered\ navigatingcourse.readthedocs.io
+\end{document}
