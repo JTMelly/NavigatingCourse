@@ -59,9 +59,9 @@ Quick reference for commands we'll use throughout this course: :download:`PDF ch
    :caption: Extra Credit
 
    06extracredit/alias
+   06extracredit/rice
 
 ..
 
    06extracredit/realmodel
    06extracredit/distros
-   06extracredit/rice

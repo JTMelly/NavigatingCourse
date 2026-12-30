@@ -84,3 +84,7 @@ Other shells
 ------------------
 
 Don't panic if ``echo $0`` told you that you're running something else — *fish*, perhaps. The idea is the same in every shell: each one reads a startup file when it opens, and you point that file at a collection of aliases. Only the names and locations change — *fish*, for example, keeps its configuration in ``~/.config/fish/config.fish``. The alias line itself, ``alias accesscluster='ssh user@xxx.xxx.xx.x'``, is the same in *zsh* and *bash*; for anything else, a quick search for "add an alias" plus your shell's name will turn up the right file.
+
+.. warning::
+
+   At this point we're making some modifications that are not covered under "Cleaning Up," above. Proceed as you see fit and know that you have the skills to undo any changes you make. Where needed, use resources such as a quick web search to see what others have done in your situation.
