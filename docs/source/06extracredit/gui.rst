@@ -16,7 +16,7 @@ General Outline
 * Install both **ubuntu-desktop** and **xrdp** from the **apt** repository with ``sudo apt install ubuntu-desktop xrdp``
 * Set the default account password with ``sudo passwd ubuntu``.
 * ``exit`` the shell.
-* If you can't remember your IP address rerun ``multipass info`` or ``multipass ls``
+* If you can't remember your IP address rerun ``multipass info`` or ``multipass ls``.
 * Use your IP address, username "ubuntu," and newly-set password to connect with a remote desktop client.
 
 .. hint::
