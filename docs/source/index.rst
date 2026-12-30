@@ -60,8 +60,9 @@ Quick reference for commands we'll use throughout this course: :download:`PDF ch
 
    06extracredit/alias
    06extracredit/rice
+   06extracredit/gui
 
 ..
 
    06extracredit/realmodel
-   06extracredit/distros
+   
