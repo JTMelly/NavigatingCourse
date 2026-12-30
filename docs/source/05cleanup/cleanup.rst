@@ -195,8 +195,6 @@ Do the same for the files and folders in ``Documents`` as you see fit.
 Until next time
 ---------------
 
-Take stock one final time. You started this course by building a virtual machine, learned to find your way around a file system from the command line, tunneled into that machine with nothing but a username and a password, handed work to a scheduler you can't see, wrote a program that runs unattended, and then took the whole thing apart again — leaving your computer exactly as you found it.
-
-What you carry with you is the part that matters: how to navigate a file system, how to log in to a machine you can't see, how to hand work to a scheduler, and how to write a program that runs without you watching. On a real cluster the commands are identical, the etiquette is the same, and the stakes are simply bigger. Wherever you run commands next — a university, a lab, a job — you already speak the language.
+Nice work! Your computer should be squeaky clean, reverted to its state from before the start of this course, and you've gained some real skills that you can now test out in the wild. On a real cluster the commands are identical, the etiquette is the same, and the stakes are simply bigger. Wherever you run commands next — a university, a lab, a job — you already speak the language.
 
 That's the course. Well navigated.

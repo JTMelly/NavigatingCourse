@@ -54,12 +54,14 @@ Quick reference for commands we'll use throughout this course: :download:`PDF ch
 
    05cleanup/cleanup
 
-..
-   .. toctree::
-      :maxdepth: 2
-      :caption: Extra Credit
+.. toctree::
+   :maxdepth: 2
+   :caption: Extra Credit
 
-      05extracredit/alias
-      05extracredit/realmodel
-      05extracredit/distros
-      05extracredit/rice
+   06extracredit/alias
+
+..
+
+   06extracredit/realmodel
+   06extracredit/distros
+   06extracredit/rice

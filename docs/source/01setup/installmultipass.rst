@@ -11,7 +11,7 @@ Linux
 
 Linux installation uses `snaps <https://snapcraft.io/docs/tutorials/install-the-daemon/>`_.
 
-If **snaps** are set up, use: ``sudo snap install multipass``.
+If *snaps* are set up, use: ``sudo snap install multipass``.
 
 Mac
 ----------------

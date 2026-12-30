@@ -303,8 +303,6 @@ Where we're headed
 
 Take stock of the whole arc. You started this course by building a virtual machine, learned to find your way around a file system from the command line, tunneled into the virtual machine with nothing but a username and a password, handed work to a scheduler you can't see, and wrote a program that runs unattended, reports where it's writing, and coordinates with a shared directory your whole team can read.
 
-That's not a collection of party tricks; it's the working vocabulary of high performance computing. On a real university cluster the commands are identical: ``sinfo``, ``srun``, ``sbatch``, ``squeue``, ``scancel``, scripts with ``#SBATCH`` headers, output landing in your ``scripts`` directory, data in shared space. The machine is bigger and the system administrators are stricter, but nothing you've learned here changes.
+That's fire, chef!
 
-Where you might go next is a matter of taste: scripts that accept **arguments** so one file serves many purposes; **loops and conditions** so bash does the thinking for you; **environment modules** to load compilers and libraries on real clusters; or longer jobs that crunch overnight while you sleep. Any of those is a fine thread to pull. For now, though — take a moment to appreciate that an hour ago you were typing commands one at a time, and today a program you wrote is running on a cluster on its own.
-
-That's the leap. Well navigated.
+Now, if there is time left and you're still motivated, consider checking out some of the extra credit projects. Otherwise, if you want to return your computer to its state from before this course started, proceed to cleanup.
